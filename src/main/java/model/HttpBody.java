@@ -3,12 +3,13 @@ package model;
 import java.util.Map;
 
 public class HttpBody {
-    Map<String,String> keyValue;
-    public HttpBody(Map<String,String> keyValue){
-        this.keyValue = keyValue;
+    Map<String,String> body;
+    public HttpBody(Map<String,String> body){
+        this.body = body;
     }
 
-    public Map<String, String> getKeyValue() {
-        return keyValue;
+    public Map<String, String> getBody() {
+        return body;
     }
+
 }

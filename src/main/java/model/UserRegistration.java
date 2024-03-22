@@ -26,6 +26,13 @@ public class UserRegistration {
         Database.addUser(user);
         return true;
     }
-
+    public static boolean login(Map<String, String> userInfo) {
+        String id = userInfo.get("id");
+        String password = userInfo.get("password");
+        User user = Database.findUserById(id);
+        if(user == null) return false;
+        if(!user.getUserId().equals(id)) return false;
+        if(!user.getPassword().equals(password)) return false;
+        return true;
+    }
 }
-

@@ -28,10 +28,8 @@ public class RequestHandler implements Runnable {
             // TODO 사용자 요청에 대한 처리는 이 곳에 구현하면 된다.
             //http Request 정보 설정
             HttpRequestBuilder httpRequestBuilder = new HttpRequestBuilder(in);
-            //여기 리팩토링
-            //builder가 httpRequest를 생성하게 할까?
-            httpRequestBuilder.readHttpRequest();
-            HttpRequest httpRequest = new HttpRequest(httpRequestBuilder);
+            HttpRequest httpRequest = httpRequestBuilder.getHttpRequest();
+
             //HTTP Response 정보 설정
             ResponseHandler responseHandler = new ResponseHandler();
             //requestUri 를 통해서 해당하는 동작 실행 + HttpMethod 를 통해 실행할 동작을 찾는다.
