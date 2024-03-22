@@ -8,7 +8,7 @@ public class HttpRequest {
     private HttpStartLine httpStartLine;
     private HttpHeader httpHeader;
     private HttpBody httpBody;
-    public HttpRequest(HttpStartLine httpStartLine, HttpHeader httpHeader, HttpBody httpBody) throws IOException {
+    public HttpRequest(HttpStartLine httpStartLine, HttpHeader httpHeader, HttpBody httpBody) {
         this.httpStartLine = httpStartLine;
         this.httpHeader = httpHeader;
         this.httpBody = httpBody;
