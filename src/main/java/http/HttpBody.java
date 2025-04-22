@@ -1,4 +1,4 @@
-package model;
+package http;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -15,7 +15,6 @@ public class HttpBody {
     public HttpBody(byte[] body) {
         this.body = body;
     }
-
     public byte[] getBody() {
         return body;
     }

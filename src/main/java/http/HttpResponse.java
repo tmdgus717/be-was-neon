@@ -1,4 +1,6 @@
-package model;
+package http;
+
+import java.nio.file.Path;
 
 public class HttpResponse {
     HttpStatusLine httpStatusLine;

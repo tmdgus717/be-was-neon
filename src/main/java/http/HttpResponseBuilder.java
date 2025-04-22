@@ -1,4 +1,4 @@
-package webserver;
+package http;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -12,6 +12,8 @@ import http.HttpStatusLine;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import utils.ContentType;
+import utils.DynamicHtmlCreator;
+import webserver.RequestHandler;
 
 // HTTP RESPONSE 를 생성해 주는 역할을 한다.
 public class HttpResponseBuilder {
@@ -43,6 +45,7 @@ public class HttpResponseBuilder {
         String contentType = ContentType.getContentType(filePath);
         byte[] body = readFile(filePath);
 
+        body = DynamicHtmlCreator.createDynamicHtml(body,sessionId);
         HttpStatusLine httpStatusLine = getHttpStatusLine("200","OK");
         HttpHeader httpHeader = getHttpHeader(contentType,body.length);
         HttpBody httpBody = getHttpBody(body);

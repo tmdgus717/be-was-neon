@@ -2,6 +2,9 @@ package model;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import webserver.RequestHandler;
 
 public class User {
 
@@ -9,9 +12,10 @@ public class User {
     private String password;
     private String name;
     private String email;
-
+    private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
     public User(String userId, String password, String name, String email)
         throws UnsupportedEncodingException {
+
         this.userId = URLDecoder.decode(userId, "UTF-8");
         this.password = URLDecoder.decode(password, "UTF-8");
         this.name = URLDecoder.decode(name, "UTF-8");

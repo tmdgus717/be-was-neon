@@ -1,2 +1,5 @@
-package model;public class Cookie {
+package model;
+
+public class Cookie {
+
 }

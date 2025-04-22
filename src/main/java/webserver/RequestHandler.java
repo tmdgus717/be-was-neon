@@ -1,11 +1,14 @@
 package webserver;
 
+import http.HttpRequestBuilder;
+import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
 
-import model.HttpRequest;
+import http.HttpRequest;
+import http.HttpResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,31 +29,23 @@ public class RequestHandler implements Runnable {
 
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
             // TODO 사용자 요청에 대한 처리는 이 곳에 구현하면 된다.
+            BufferedInputStream bis = new BufferedInputStream(in);
             //http Request 정보 설정
-            HttpRequestBuilder httpRequestBuilder = new HttpRequestBuilder(in);
-            HttpRequest httpRequest = httpRequestBuilder.getHttpRequest();
-
+            HttpRequestBuilder httpRequestBuilder = new HttpRequestBuilder();
+            HttpRequest httpRequest = httpRequestBuilder.getHttpRequest(bis);
+;
             //HTTP Response 정보 설정
             ResponseHandler responseHandler = new ResponseHandler();
             //requestUri 를 통해서 해당하는 동작 실행 + HttpMethod 를 통해 실행할 동작을 찾는다.
-            String filePath = responseHandler.select(httpRequest);
-            //response를 보낸다
-            sendResponse(out, filePath);
+            HttpResponse httpResponse = responseHandler.select(httpRequest);
+//            에러 발생 가능
+//            sendResponse만 OutputStream 을 가지고 있는 객체
+            ResponseSender responseSender = new ResponseSender();
+            responseSender.send(out, httpResponse);
 
         } catch (IOException e) {
             logger.error(e.getMessage());
+            e.printStackTrace();
         }
     }
-
-    private void sendResponse(OutputStream out, String filePath) {
-        HttpResponse httpResponse = new HttpResponse();
-        //여기서 보내는 방법을 결정해야하는데 리다이렉트 여부 결정해서 보내준다.
-        if(filePath.startsWith("redirect:")){
-            filePath = filePath.substring(filePath.indexOf(":")+1);
-            httpResponse.redirectHttpResponse(out, filePath);
-        }else{
-            httpResponse.sendHttpResponse(out, filePath);
-        }
-    }
-
 }

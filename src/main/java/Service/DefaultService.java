@@ -1,2 +1,21 @@
-package Service;public class DefaultService {
+package Service;
+
+import http.HttpRequest;
+import http.HttpResponse;
+import http.HttpResponseBuilder;
+import http.HttpStartLine;
+import java.io.IOException;
+import utils.RequestConstants;
+
+public class DefaultService implements Service{
+
+    @Override
+    public HttpResponse doGet(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder,
+        String sessionId) throws IOException {
+        HttpStartLine httpStartLine = httpRequest.getHttpStartLine();
+        String requestPath = httpStartLine.getPath();
+        HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
+            RequestConstants.DEFAULT_PATH + requestPath);
+        return httpResponse;
+    }
 }

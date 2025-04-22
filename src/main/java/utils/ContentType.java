@@ -27,5 +27,4 @@ public enum ContentType {
         }
         return OCTET_STREAM.contentType;
     }
-
 }

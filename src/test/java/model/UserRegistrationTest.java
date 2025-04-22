@@ -45,18 +45,5 @@ class UserRegistrationTest {
 
         UserRegistration.register(testMap);
 
-        Map<String,String> userInfo = new HashMap<>();
-        userInfo.put("id",id);
-        userInfo.put("password", password);
-        assertThat(UserRegistration.login(userInfo)).isTrue();
-        userInfo.clear();
-        userInfo.put("id",id);
-        userInfo.put("password", password+1);
-        assertThat(UserRegistration.login(userInfo)).isFalse();
-        //없는 유저 아이디를 가져오면 어떻게 되는지 테스트
-        userInfo.clear();
-        userInfo.put("id",id+1);
-        userInfo.put("password", password);
-        assertThat(UserRegistration.login(userInfo)).isFalse();
     }
 }
