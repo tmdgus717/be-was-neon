@@ -1,9 +1,5 @@
 package model;
 
-import java.io.IOException;
-import java.util.Map;
-import webserver.HttpRequestBuilder;
-
 public class HttpRequest {
     private HttpStartLine httpStartLine;
     private HttpHeader httpHeader;

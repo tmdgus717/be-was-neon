@@ -46,4 +46,12 @@ public class HttpStartLine {
         return queryString;
     }
 
+    @Override
+    public String toString() {
+        return "HttpStartLine{" +
+            "httpMethod='" + httpMethod + '\'' +
+            ", httpRequestTarget='" + httpRequestTarget + '\'' +
+            ", httpVersion='" + httpVersion + '\'' +
+            '}';
+    }
 }

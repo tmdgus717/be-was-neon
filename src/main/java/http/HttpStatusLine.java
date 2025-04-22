@@ -22,4 +22,14 @@ public class HttpStatusLine {
     public String getStatusText() {
         return statusText;
     }
+
+    @Override
+    public String toString() {
+        return "HttpStatusLine{" +
+            "httpVersion='" + httpVersion + '\'' +
+            ", statusCode='" + statusCode + '\'' +
+            ", statusText='" + statusText + '\'' +
+            '}';
+    }
+
 }
