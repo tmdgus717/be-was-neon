@@ -33,7 +33,7 @@ public class RequestHandler implements Runnable {
             //http Request 정보 설정
             HttpRequestBuilder httpRequestBuilder = new HttpRequestBuilder();
             HttpRequest httpRequest = httpRequestBuilder.getHttpRequest(bis);
-;
+
             //HTTP Response 정보 설정
             ResponseHandler responseHandler = new ResponseHandler();
             //requestUri 를 통해서 해당하는 동작 실행 + HttpMethod 를 통해 실행할 동작을 찾는다.

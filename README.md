@@ -43,3 +43,5 @@
 - Runnable 인터페이스는 run 메서드를 구현하도록 강제
 - Thread 객체의 생성자로 Runnable 인터페이스를 구현한 객체를 전달하는 방법을 사용
 - ex) Thread thread = new Thread(new RequestHandler(connection));
+
+### 리팩토링
