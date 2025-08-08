@@ -7,7 +7,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
 
-import http.HttpRequest;
 import http.HttpResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,8 +14,7 @@ import org.slf4j.LoggerFactory;
 public class RequestHandler implements Runnable {
 
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
-
-    private Socket connection;
+    private final Socket connection;
 
     public RequestHandler(Socket connectionSocket) {
         this.connection = connectionSocket;
@@ -35,7 +33,7 @@ public class RequestHandler implements Runnable {
             //HTTP Response 정보 설정
             ResponseHandler responseHandler = new ResponseHandler();
             //requestUri 를 통해서 해당하는 동작 실행 + HttpMethod 를 통해 실행할 동작을 찾는다.
-            HttpResponse httpResponse = responseHandler.select(httpRequest);
+            HttpResponse httpResponse = responseHandler.handle(httpRequest);
 //            에러 발생 가능
 //            sendResponse만 OutputStream 을 가지고 있는 객체
             ResponseSender responseSender = new ResponseSender();

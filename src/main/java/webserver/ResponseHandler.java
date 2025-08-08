@@ -9,23 +9,19 @@ import Service.DefaultService;
 import Service.Service;
 import http.HttpResponseBuilder;
 import java.io.IOException;
-import java.util.Map;
-import http.HttpBody;
 import http.HttpHeader;
 import http.HttpRequest;
 import http.HttpResponse;
 import http.HttpStartLine;
-import model.UserRegistration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import utils.RequestConstants;
 
 public class ResponseHandler {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
 
    private Service service;
 
-    public HttpResponse select(HttpRequest httpRequest)
+    public HttpResponse handle(HttpRequest httpRequest)
         throws IOException {
         HttpStartLine httpStartLine = httpRequest.getHttpStartLine();
         String requestPath = httpStartLine.getPath();

@@ -19,7 +19,6 @@ public class HttpRequestFactory {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
 
     private HttpRequestFactory() {
-        // 인스턴스 생성 방지
         throw new AssertionError();
     }
 
@@ -31,7 +30,7 @@ public class HttpRequestFactory {
         // null을 넣는게 불편한데 어떻게 할 방법이 있을까?
         return new HttpRequest(httpStartLine, httpHeader, httpBody);
     }
-    //HttpStartLine 생성
+
     private static HttpStartLine getHttpStartLine(BufferedInputStream bufferedInputStream) throws IOException {
         StringBuilder stringBuilder = new StringBuilder();
         int currentByte;
