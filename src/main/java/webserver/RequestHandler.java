@@ -1,6 +1,6 @@
 package webserver;
 
-import http.HttpRequestBuilder;
+import http.HttpRequestFactory;
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -29,10 +29,8 @@ public class RequestHandler implements Runnable {
 
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
             // TODO 사용자 요청에 대한 처리는 이 곳에 구현하면 된다.
-            BufferedInputStream bis = new BufferedInputStream(in);
-            //http Request 정보 설정
-            HttpRequestBuilder httpRequestBuilder = new HttpRequestBuilder();
-            HttpRequest httpRequest = httpRequestBuilder.getHttpRequest(bis);
+            var requestStream = new BufferedInputStream(in);
+            var httpRequest = HttpRequestFactory.create(requestStream);
 
             //HTTP Response 정보 설정
             ResponseHandler responseHandler = new ResponseHandler();

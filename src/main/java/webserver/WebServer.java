@@ -4,15 +4,16 @@ import java.net.ServerSocket;
 import java.net.Socket;
 
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import utils.CustomExecutors;
 
 public class WebServer {
 
     private static final Logger logger = LoggerFactory.getLogger(WebServer.class);
     private static final int DEFAULT_PORT = 8080; //기본 포트정보
-    private static final ExecutorService executorService = Executors.newFixedThreadPool(200);
+    private static final ExecutorService executorService =
+        CustomExecutors.newCustomThreadPool(10,200,100);
 
     public static void main(String args[]) throws Exception {
         int port = 0;
@@ -29,7 +30,8 @@ public class WebServer {
             // 클라이언트가 연결될때까지 대기한다.
             Socket connection;
             while ((connection = listenSocket.accept()) != null) {
-                executorService.execute(new RequestHandler(connection));
+                //
+                executorService.submit(new RequestHandler(connection));
             }
         }
     }

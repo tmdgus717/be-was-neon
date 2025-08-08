@@ -6,15 +6,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import http.HttpBody;
-import http.HttpHeader;
-import http.HttpRequest;
-import http.HttpStartLine;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.RequestHandler;
 
-public class HttpRequestBuilder {
+public class HttpRequestFactory {
 
     private static final String SPACE = " ";
     private static final String COLON = ":";
@@ -22,7 +18,12 @@ public class HttpRequestBuilder {
 //    private static final String CONTENT_LENGTH = "Content-Length";
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
 
-    public HttpRequest getHttpRequest(BufferedInputStream bis) throws IOException {
+    private HttpRequestFactory() {
+        // 인스턴스 생성 방지
+        throw new AssertionError();
+    }
+
+    public static HttpRequest create(BufferedInputStream bis) throws IOException {
         HttpStartLine httpStartLine = getHttpStartLine(bis);
         HttpHeader httpHeader = getHttpHeader(bis);
         HttpBody httpBody = getHttpBody(bis, httpHeader);
@@ -31,7 +32,7 @@ public class HttpRequestBuilder {
         return new HttpRequest(httpStartLine, httpHeader, httpBody);
     }
     //HttpStartLine 생성
-    private HttpStartLine getHttpStartLine(BufferedInputStream bufferedInputStream) throws IOException {
+    private static HttpStartLine getHttpStartLine(BufferedInputStream bufferedInputStream) throws IOException {
         StringBuilder stringBuilder = new StringBuilder();
         int currentByte;
         while (!stringBuilder.toString().endsWith(CRLF)) {
@@ -48,7 +49,7 @@ public class HttpRequestBuilder {
     }
 
     //HttpHeader 생성
-    private HttpHeader getHttpHeader(BufferedInputStream bufferedInputStream) throws IOException {
+    private static HttpHeader getHttpHeader(BufferedInputStream bufferedInputStream) throws IOException {
         Map<String, String> headers = new HashMap<>();
         StringBuilder stringBuilder = new StringBuilder();
         int currentByte;
@@ -69,7 +70,7 @@ public class HttpRequestBuilder {
         return new HttpHeader(headers);
     }
 
-    private HttpBody getHttpBody(BufferedInputStream bufferedInputStream,HttpHeader httpHeader) throws IOException {
+    private static HttpBody getHttpBody(BufferedInputStream bufferedInputStream,HttpHeader httpHeader) throws IOException {
         Integer contentLength = httpHeader.getContentLength();
         if(contentLength == null || contentLength == 0) return null;
         List<Byte> buffer = new ArrayList<>();
