@@ -2,9 +2,9 @@ package Service;
 
 import http.HttpBody;
 import http.HttpRequest;
+import http.HttpRequestLine;
 import http.HttpResponse;
 import http.HttpResponseBuilder;
-import http.HttpStartLine;
 import java.io.IOException;
 import java.util.Map;
 import model.UserRegistration;
@@ -17,8 +17,8 @@ public class LoginService implements Service {
     public HttpResponse doGet(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder,
         String sessionId)
         throws IOException {
-        HttpStartLine httpStartLine = httpRequest.getHttpStartLine();
-        String requestPath = httpStartLine.getPath();
+        HttpRequestLine httpRequestLine = httpRequest.getHttpStartLine();
+        String requestPath = httpRequestLine.getPath();
 
         HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
             RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML);

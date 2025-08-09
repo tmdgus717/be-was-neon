@@ -1,17 +1,17 @@
 package http;
 
 public class HttpRequest {
-    private HttpStartLine httpStartLine;
+    private HttpRequestLine httpRequestLine;
     private HttpHeader httpHeader;
     private HttpBody httpBody;
-    public HttpRequest(HttpStartLine httpStartLine, HttpHeader httpHeader, HttpBody httpBody) {
-        this.httpStartLine = httpStartLine;
+    public HttpRequest(HttpRequestLine httpRequestLine, HttpHeader httpHeader, HttpBody httpBody) {
+        this.httpRequestLine = httpRequestLine;
         this.httpHeader = httpHeader;
         this.httpBody = httpBody;
     }
 
-    public HttpStartLine getHttpStartLine() {
-        return httpStartLine;
+    public HttpRequestLine getHttpStartLine() {
+        return httpRequestLine;
     }
     public HttpHeader getHttpHeader() {
         return httpHeader;

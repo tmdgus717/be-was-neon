@@ -4,14 +4,14 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.StringTokenizer;
 
-public class HttpStartLine {
+public class HttpRequestLine {
     private static final String QUESTION_MARK = "?";
     private static final String QUERY_STRING_DELIM = "&";
     private static final String KEY_VALUE_DELIM = "=";
     private String httpMethod;
     private String httpRequestTarget;
     private String httpVersion;
-    public HttpStartLine(String httpMethod, String httpRequestTarget, String httpVersion) {
+    public HttpRequestLine(String httpMethod, String httpRequestTarget, String httpVersion) {
         this.httpMethod = httpMethod;
         this.httpRequestTarget = httpRequestTarget;
         this.httpVersion = httpVersion;
@@ -48,7 +48,7 @@ public class HttpStartLine {
 
     @Override
     public String toString() {
-        return "HttpStartLine{" +
+        return "HttpRequestLine{" +
             "httpMethod='" + httpMethod + '\'' +
             ", httpRequestTarget='" + httpRequestTarget + '\'' +
             ", httpVersion='" + httpVersion + '\'' +

@@ -7,12 +7,12 @@ import Service.CreateService;
 import Service.LogoutService;
 import Service.DefaultService;
 import Service.Service;
+import http.HttpRequestLine;
 import http.HttpResponseBuilder;
 import java.io.IOException;
 import http.HttpHeader;
 import http.HttpRequest;
 import http.HttpResponse;
-import http.HttpStartLine;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,8 +23,8 @@ public class ResponseHandler {
 
     public HttpResponse handle(HttpRequest httpRequest)
         throws IOException {
-        HttpStartLine httpStartLine = httpRequest.getHttpStartLine();
-        String requestPath = httpStartLine.getPath();
+        HttpRequestLine httpRequestLine = httpRequest.getHttpStartLine();
+        String requestPath = httpRequestLine.getPath();
         HttpHeader httpHeader = httpRequest.getHttpHeader();
         String sessionId = SessionManager.isLoggedIn(httpHeader);
 

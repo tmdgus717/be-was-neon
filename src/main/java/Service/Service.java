@@ -4,7 +4,7 @@ import http.HttpHeader;
 import http.HttpRequest;
 import http.HttpResponse;
 import http.HttpResponseBuilder;
-import http.HttpStartLine;
+import http.HttpRequestLine;
 import java.io.IOException;
 import utils.RequestConstants;
 import webserver.SessionManager;
@@ -13,15 +13,15 @@ public interface Service {
 
     default HttpResponse service(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder)
         throws IOException {
-        HttpStartLine httpStartLine = httpRequest.getHttpStartLine();
+        HttpRequestLine httpRequestLine = httpRequest.getHttpStartLine();
         HttpHeader httpHeader = httpRequest.getHttpHeader();
         String sessionId = SessionManager.isLoggedIn(httpHeader);
 
-        if (httpStartLine.getHttpMethod().equals(RequestConstants.GET)) {
+        if (httpRequestLine.getHttpMethod().equals(RequestConstants.GET)) {
 
             return doGet(httpRequest, httpResponseBuilder, sessionId);
         }
-        if (httpStartLine.getHttpMethod().equals(RequestConstants.POST)) {
+        if (httpRequestLine.getHttpMethod().equals(RequestConstants.POST)) {
             return doPost(httpRequest, httpResponseBuilder, sessionId);
         }
         return null;
