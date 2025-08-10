@@ -2,9 +2,7 @@ package http;
 
 import java.io.BufferedInputStream;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
 import org.slf4j.Logger;
@@ -15,11 +13,8 @@ public class HttpRequestFactory {
 
     private static final String SPACE = " ";
     private static final String COLON = ":";
-    private static final String CRLF = "\r\n";
     private static final char CARRIAGE_RETURN = '\r';
     private static final char LINE_FEED = '\n';
-
-//    private static final String CONTENT_LENGTH = "Content-Length";
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
 
     private HttpRequestFactory() {
@@ -87,8 +82,8 @@ public class HttpRequestFactory {
         if (contentLength == null || contentLength == 0) {
             return new HttpBody(new byte[0]);
         }
-
         byte[] bytes = new byte[contentLength];
+
         for (int i = 0; i < contentLength; i++) {
             bytes[i] = (byte) requestStream.read();
         }

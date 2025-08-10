@@ -1,5 +1,6 @@
 package http;
 
+import http.util.HttpMethod;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.StringTokenizer;
@@ -8,15 +9,15 @@ public class HttpRequestLine {
     private static final String QUESTION_MARK = "?";
     private static final String QUERY_STRING_DELIM = "&";
     private static final String KEY_VALUE_DELIM = "=";
-    private String httpMethod;
+    private HttpMethod httpMethod;
     private String httpRequestTarget;
     private String httpVersion;
     public HttpRequestLine(String httpMethod, String httpRequestTarget, String httpVersion) {
-        this.httpMethod = httpMethod;
+        this.httpMethod = HttpMethod.from(httpMethod);
         this.httpRequestTarget = httpRequestTarget;
         this.httpVersion = httpVersion;
     }
-    public String getHttpMethod() {
+    public HttpMethod getHttpMethod() {
         return httpMethod;
     }
     public String getHttpRequestTarget() {

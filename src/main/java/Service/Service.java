@@ -5,6 +5,7 @@ import http.HttpRequest;
 import http.HttpResponse;
 import http.HttpResponseBuilder;
 import http.HttpRequestLine;
+import http.util.HttpMethod;
 import java.io.IOException;
 import utils.RequestConstants;
 import webserver.SessionManager;
@@ -17,11 +18,10 @@ public interface Service {
         HttpHeader httpHeader = httpRequest.getHttpHeader();
         String sessionId = SessionManager.isLoggedIn(httpHeader);
 
-        if (httpRequestLine.getHttpMethod().equals(RequestConstants.GET)) {
-
+        if (httpRequestLine.getHttpMethod().equals(HttpMethod.GET)) {
             return doGet(httpRequest, httpResponseBuilder, sessionId);
         }
-        if (httpRequestLine.getHttpMethod().equals(RequestConstants.POST)) {
+        if (httpRequestLine.getHttpMethod().equals(HttpMethod.POST)) {
             return doPost(httpRequest, httpResponseBuilder, sessionId);
         }
         return null;

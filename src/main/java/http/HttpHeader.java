@@ -1,5 +1,6 @@
 package http;
 
+import http.util.HttpHeaderName;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,10 +24,10 @@ public class HttpHeader {
     }
 
     public Integer getContentLength() {
-        if (headers.containsKey("Content-Length")) {
-            return Integer.parseInt(headers.get("Content-Length"));
-        }
-        return null;
+        String value = headers.get(HttpHeaderName.CONTENT_LENGTH.getKey());
+        if (value == null) return null;
+
+        return Integer.parseInt(value);
     }
 
     public String getCookie() {
