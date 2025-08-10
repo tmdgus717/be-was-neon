@@ -2,7 +2,6 @@ package db;
 
 import java.util.HashMap;
 import java.util.Map;
-import model.User;
 
 public class SessionStore {
     private static Map<String, String> sessions = new HashMap<>();

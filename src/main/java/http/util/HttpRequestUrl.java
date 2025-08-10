@@ -1,5 +1,6 @@
 package http.util;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -18,10 +19,24 @@ public class HttpRequestUrl {
     }
 
     private String parsePath(String requestUrl) {
-        return null;
+        if (requestUrl == null || requestUrl.isEmpty()) {
+            return "/";
+        }
+
+        int index = requestUrl.indexOf(QUERY_STRING_DELIM);
+        if (index <= 0) return requestUrl;
+
+        return requestUrl.substring(0,index);
     }
 
     private Map<String, List<String>> parseParams(String requestUrl) {
+        if (requestUrl == null || !requestUrl.contains(QUERY_STRING_DELIM)) {
+            return Collections.emptyMap();
+        }
+
+        
+
+
         return null;
     }
 
@@ -31,5 +46,10 @@ public class HttpRequestUrl {
 
     public Map<String, List<String>> getQueryParams() {
         return queryParams;
+    }
+
+    public String getQueryParamValue(String key) { //첫번째 파라미터 가져오는 메서드
+        List<String> values = queryParams.get(key);
+        return values != null && !values.isEmpty() ? values.get(0) : null;
     }
 }
