@@ -29,7 +29,7 @@ public class HttpRequestFactory {
     public static HttpRequest create(BufferedInputStream requestStream) throws IOException {
         var httpRequestLine = parseRequestLine(requestStream);
         var httpHeader = parseHeaders(requestStream);
-        var httpBody = parseBody(requestStream, httpHeader);
+        var httpBody = parseBody(requestStream, httpHeader.getContentLength());
 
         logger.info("httpRequestLine : {}", httpRequestLine);
         logger.info("httpHeader : {}", httpHeader);
@@ -64,41 +64,36 @@ public class HttpRequestFactory {
 
     //HttpHeader 생성
     private static HttpHeader parseHeaders(BufferedInputStream requestStream) throws IOException {
+        logger.info("parseHeaders Start");
         Map<String, String> headers = new HashMap<>();
-        StringBuilder stringBuilder = new StringBuilder();
-        int currentByte;
-        while (true) {
 
-            currentByte = requestStream.read();
-            stringBuilder.append((char) currentByte);
+        while (true){
+            var headerLine = readLine(requestStream);
+            if (headerLine == null || headerLine.isEmpty()) break; // EOF 빈 줄 = 헤더 종료
 
-            if (stringBuilder.toString().equals(CRLF)) break;
-            if (stringBuilder.toString().endsWith(CRLF)){
-                stringBuilder.setLength(stringBuilder.length() - CRLF.length());
-                String[] parts = stringBuilder.toString().replaceAll(SPACE, "").split(COLON);
-                headers.put(parts[0], parts[1]);
-                stringBuilder.setLength(0);
-            }
+            int index = headerLine.indexOf(COLON);
+            if (index <= 0) continue;
+            var name = headerLine.substring(0, index).trim().toLowerCase();
+            var value = headerLine.substring(index + 1).trim();
+            headers.put(name, value);
         }
 
+        logger.info("parseHeaders End");
         return new HttpHeader(headers);
     }
+    private static HttpBody parseBody(BufferedInputStream requestStream, Integer contentLength) throws IOException {
+        logger.info("parseBody Start - contentLength is {}", contentLength);
 
-    private static HttpBody parseBody(BufferedInputStream requestStream,HttpHeader httpHeader) throws IOException {
-        int contentLength = httpHeader.getContentLength();
-        if(contentLength == 0) return null;
-        List<Byte> buffer = new ArrayList<>(contentLength);
-        int flag = 0;
-        while (flag < contentLength) {
-//        while ((tmp = bufferedInputStream.read()) != -1) { 에러 발생
-            // bytesRead 변수에는 실제로 읽은 바이트 수가 저장됩니다.
-            flag++;
-            buffer.add((byte) requestStream.read());
+        if (contentLength == null || contentLength == 0) {
+            return new HttpBody(new byte[0]);
         }
-        byte[] bytes = new byte[buffer.size()];
-        for (int i = 0; i < buffer.size(); i++) {
-            bytes[i] = buffer.get(i);
+
+        byte[] bytes = new byte[contentLength];
+        for (int i = 0; i < contentLength; i++) {
+            bytes[i] = (byte) requestStream.read();
         }
+
+        logger.info("parseBody End");
         return new HttpBody(bytes);
     }
 
