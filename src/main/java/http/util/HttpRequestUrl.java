@@ -1,6 +1,7 @@
 package http.util;
 
-import java.util.Collections;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -31,13 +32,26 @@ public class HttpRequestUrl {
 
     private Map<String, List<String>> parseParams(String requestUrl) {
         if (requestUrl == null || !requestUrl.contains(QUERY_STRING_DELIM)) {
-            return Collections.emptyMap();
+            return Map.of();
         }
 
-        
+        Map<String, List<String>> params = new HashMap<>();
 
+        String queryString = requestUrl.substring(requestUrl.indexOf(QUERY_STRING_DELIM) + 1);
+        if (queryString.isEmpty()) {
+            return params;
+        }
 
-        return null;
+        String[] paramPairs = queryString.split(QUERY_PARAM_DELIM);
+        for (String pair : paramPairs) {
+            if (pair.isEmpty()) continue;
+            String[] keyValue = pair.split(KEY_VALUE_DELIM, 2);
+            if (keyValue.length != 2) continue;
+            String key = keyValue[0];
+            String value = keyValue[1];
+            params.computeIfAbsent(key, k -> new ArrayList<>()).add(value);
+        }
+        return params;
     }
 
     public String getPath() {
@@ -51,5 +65,13 @@ public class HttpRequestUrl {
     public String getQueryParamValue(String key) { //첫번째 파라미터 가져오는 메서드
         List<String> values = queryParams.get(key);
         return values != null && !values.isEmpty() ? values.get(0) : null;
+    }
+
+    @Override
+    public String toString() {
+        return "HttpRequestUrl{" +
+            "path='" + path + '\'' +
+            ", queryParams=" + queryParams +
+            '}';
     }
 }

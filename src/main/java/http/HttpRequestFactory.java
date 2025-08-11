@@ -76,6 +76,7 @@ public class HttpRequestFactory {
         logger.info("parseHeaders End");
         return new HttpHeader(headers);
     }
+
     private static HttpBody parseBody(BufferedInputStream requestStream, Integer contentLength) throws IOException {
         logger.info("parseBody Start - contentLength is {}", contentLength);
 

@@ -1,57 +1,42 @@
 package http;
 
 import http.util.HttpMethod;
-import java.util.HashMap;
+import http.util.HttpRequestUrl;
+import java.util.List;
 import java.util.Map;
-import java.util.StringTokenizer;
 
 public class HttpRequestLine {
-    private static final String QUESTION_MARK = "?";
-    private static final String QUERY_STRING_DELIM = "&";
-    private static final String KEY_VALUE_DELIM = "=";
     private HttpMethod httpMethod;
-    private String httpRequestTarget;
+    private HttpRequestUrl httpRequestUrl;
     private String httpVersion;
-    public HttpRequestLine(String httpMethod, String httpRequestTarget, String httpVersion) {
+    public HttpRequestLine(String httpMethod, String HttpRequestUrl, String httpVersion) {
         this.httpMethod = HttpMethod.from(httpMethod);
-        this.httpRequestTarget = httpRequestTarget;
+        this.httpRequestUrl = new HttpRequestUrl(HttpRequestUrl);
         this.httpVersion = httpVersion;
     }
     public HttpMethod getHttpMethod() {
         return httpMethod;
     }
-    public String getHttpRequestTarget() {
-        return httpRequestTarget;
+    public HttpRequestUrl getHttpRequestUrl() {
+        return httpRequestUrl;
     }
     public String getHttpVersion() {
         return httpVersion;
     }
 
     public String getPath() {
-        if(!httpRequestTarget.contains(QUESTION_MARK)) return httpRequestTarget;
-        return httpRequestTarget.substring(0,httpRequestTarget.indexOf(QUESTION_MARK));
+        return httpRequestUrl.getPath();
     }
-    public Map<String, String> getQueryString() {
-        HashMap<String, String> queryString = new HashMap();
 
-        if(!httpRequestTarget.contains(QUESTION_MARK)) return queryString;
-
-        StringTokenizer tokenizer = new StringTokenizer(
-            httpRequestTarget.substring(httpRequestTarget.indexOf(QUESTION_MARK) + 1), QUERY_STRING_DELIM);
-
-        while (tokenizer.hasMoreTokens()) {
-            String token = tokenizer.nextToken();
-            String[] keyValue = token.split(KEY_VALUE_DELIM);
-            queryString.put(keyValue[0], keyValue[1]);
-        }
-        return queryString;
+    public Map<String, List<String>> getQueryString() {
+        return httpRequestUrl.getQueryParams();
     }
 
     @Override
     public String toString() {
         return "HttpRequestLine{" +
             "httpMethod='" + httpMethod + '\'' +
-            ", httpRequestTarget='" + httpRequestTarget + '\'' +
+            ", httpRequestUrl='" + httpRequestUrl + '\'' +
             ", httpVersion='" + httpVersion + '\'' +
             '}';
     }

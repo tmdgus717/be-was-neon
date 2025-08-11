@@ -25,8 +25,6 @@ public class HttpHeader {
 
     public Integer getContentLength() {
         String value = headers.get(HttpHeaderName.CONTENT_LENGTH.getKey());
-        if (value == null) return null;
-
         return Integer.parseInt(value);
     }
 
