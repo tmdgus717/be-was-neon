@@ -20,15 +20,13 @@ public class HttpRequestUrl {
     }
 
     private String parsePath(String requestUrl) {
-        if (requestUrl == null || requestUrl.isEmpty()) {
-            return "/";
-        }
-
+        if (requestUrl == null || requestUrl.isEmpty()) return "/";
         int index = requestUrl.indexOf(QUERY_STRING_DELIM);
-        if (index <= 0) return requestUrl;
-
-        return requestUrl.substring(0,index);
+        if (index < 0) return requestUrl;   // 쿼리 없음 → 전체가 path
+        if (index == 0) return "/";         // 경로 없이 쿼리만 있는 경우
+        return requestUrl.substring(0, index);
     }
+
 
     private Map<String, List<String>> parseParams(String requestUrl) {
         if (requestUrl == null || !requestUrl.contains(QUERY_STRING_DELIM)) {
