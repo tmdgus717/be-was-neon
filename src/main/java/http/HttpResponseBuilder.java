@@ -1,14 +1,11 @@
 package http;
 
+import http.util.HttpStatusCode;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import http.HttpBody;
-import http.HttpHeader;
-import http.HttpResponse;
-import http.HttpStatusLine;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import utils.ContentType;
@@ -17,8 +14,10 @@ import webserver.RequestHandler;
 
 // HTTP RESPONSE 를 생성해 주는 역할을 한다.
 public class HttpResponseBuilder {
-    private final String sessionId;
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
+
+    private static final String REDIRECT_PATH = "redirect:";
+    private final String sessionId;
 
     public HttpResponseBuilder(String sessionId) {
         this.sessionId = sessionId;
@@ -37,18 +36,21 @@ public class HttpResponseBuilder {
         //  - 파일을 읽어서 byte 코드로 변환 필요
         // 4. 생성 위치? : ResponseHandler 다음 경로를 통해 해당 경로에 파일이 있는지 확인 후
         if (hasRedirect(filePath)) { //리다이렉트 처리
-            HttpStatusLine httpStatusLine = getHttpStatusLine("302","Found");
-            HttpHeader httpHeader = redirectHeader(filePath);
-            return new HttpResponse(httpStatusLine, httpHeader, null);
+            var httpStatusLine = getHttpStatusLine(HttpStatusCode.FOUND);
+            var httpHeader = redirectHeader(filePath);
+            var httpBody = new HttpBody(new byte[0]);
+            return new HttpResponse(httpStatusLine, httpHeader, httpBody);
         }
 
         String contentType = ContentType.getContentType(filePath);
         byte[] body = readFile(filePath);
-
         body = DynamicHtmlCreator.createDynamicHtml(body,sessionId);
-        HttpStatusLine httpStatusLine = getHttpStatusLine("200","OK");
-        HttpHeader httpHeader = getHttpHeader(contentType,body.length);
-        HttpBody httpBody = getHttpBody(body);
+
+        //HttpResponse 메시지 구조
+        var httpStatusLine = getHttpStatusLine(HttpStatusCode.OK);
+        var httpHeader = getHttpHeader(contentType,body.length);
+        var httpBody = getHttpBody(body);
+
         // null을 넣는게 불편한데 어떻게 할 방법이 있을까?
         return new HttpResponse(httpStatusLine, httpHeader, httpBody);
     }
@@ -64,18 +66,12 @@ public class HttpResponseBuilder {
     }
 
     private boolean hasRedirect(String filePath) {
-        if(filePath.startsWith("redirect:")){
-            logger.debug("redirect");
-            return true;
-        }
-        return false;
+        return filePath.startsWith(REDIRECT_PATH);
     }
 
-    private HttpStatusLine getHttpStatusLine(String statusCode, String statusText) {
-        String httpVersion = "HTTP/1.1";
-        String httpStatusCode = statusCode;
-        String httpStatusText = statusText;
-        return new HttpStatusLine(httpVersion,httpStatusCode,httpStatusText);
+    private HttpStatusLine getHttpStatusLine(HttpStatusCode httpStatusCode) {
+        String HTTP_VERSION = "HTTP/1.1";
+        return new HttpStatusLine(HTTP_VERSION, httpStatusCode.getStatusCode(), httpStatusCode.getReasonPhrase());
     }
 
     private HttpHeader getHttpHeader(String contentType, int lengthOfBodyContent) {

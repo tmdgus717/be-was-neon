@@ -2,10 +2,10 @@ package http;
 
 public class HttpStatusLine {
     String httpVersion;
-    String statusCode;
+    Integer statusCode;
     String statusText;
 
-    public HttpStatusLine(String httpVersion, String statusCode, String statusText) {
+    public HttpStatusLine(String httpVersion, Integer statusCode, String statusText) {
         this.httpVersion = httpVersion;
         this.statusCode = statusCode;
         this.statusText = statusText;
@@ -15,7 +15,7 @@ public class HttpStatusLine {
         return httpVersion;
     }
 
-    public String getStatusCode() {
+    public Integer getStatusCode() {
         return statusCode;
     }
 

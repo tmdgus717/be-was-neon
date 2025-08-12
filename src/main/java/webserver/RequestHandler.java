@@ -7,7 +7,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
 
-import http.HttpResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,15 +29,9 @@ public class RequestHandler implements Runnable {
             var requestStream = new BufferedInputStream(in);
             var httpRequest = HttpRequestFactory.create(requestStream);
 
-            //HTTP Response 정보 설정
-            var responseHandler = new ResponseHandler();
-            //requestUri 를 통해서 해당하는 동작 실행 + HttpMethod 를 통해 실행할 동작을 찾는다.
-            HttpResponse httpResponse = responseHandler.handle(httpRequest);
-//            에러 발생 가능
-//            sendResponse만 OutputStream 을 가지고 있는 객체
-            ResponseSender responseSender = new ResponseSender();
-            responseSender.send(out, httpResponse);
-
+            var httpResponse = ResponseHandler.handle(httpRequest);
+            //출력
+            ResponseSender.send(out, httpResponse);
         } catch (IOException e) {
             logger.error(e.getMessage());
             e.printStackTrace();

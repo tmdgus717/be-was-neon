@@ -1,26 +1,24 @@
 package Service;
 
-import http.HttpHeader;
 import http.HttpRequest;
 import http.HttpResponse;
 import http.HttpResponseBuilder;
-import http.HttpRequestLine;
 import http.util.HttpMethod;
 import java.io.IOException;
 import webserver.SessionManager;
 
 public interface Service {
 
-    default HttpResponse service(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder)
+    default HttpResponse process(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder)
         throws IOException {
-        HttpRequestLine httpRequestLine = httpRequest.getHttpRequestLine();
-        HttpHeader httpHeader = httpRequest.getHttpHeader();
-        String sessionId = SessionManager.isLoggedIn(httpHeader);
+        var httpRequestLine = httpRequest.getHttpRequestLine();
+        var httpHeader = httpRequest.getHttpHeader();
+        var sessionId = SessionManager.isLoggedIn(httpHeader);
 
-        if (httpRequestLine.getHttpMethod().equals(HttpMethod.GET)) {
+        if (httpRequestLine.getHttpMethod() == HttpMethod.GET) {
             return doGet(httpRequest, httpResponseBuilder, sessionId);
         }
-        if (httpRequestLine.getHttpMethod().equals(HttpMethod.POST)) {
+        if (httpRequestLine.getHttpMethod() == HttpMethod.POST) {
             return doPost(httpRequest, httpResponseBuilder, sessionId);
         }
         return null;

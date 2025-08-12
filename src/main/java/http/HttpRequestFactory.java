@@ -10,12 +10,11 @@ import org.slf4j.LoggerFactory;
 import webserver.RequestHandler;
 
 public class HttpRequestFactory {
-
+    private static final Logger logger = LoggerFactory.getLogger(HttpRequestFactory.class);
     private static final String SPACE = " ";
     private static final String COLON = ":";
     private static final char CARRIAGE_RETURN = '\r';
     private static final char LINE_FEED = '\n';
-    private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
 
     private HttpRequestFactory() {
         throw new AssertionError();
