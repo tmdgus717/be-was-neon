@@ -30,10 +30,8 @@ public class HttpHeader {
     }
 
     public String getCookie() {
-        if (headers.containsKey("Cookie")) {
-            return headers.get("Cookie");
-        }
-        return null;
+        logger.debug("\n{} \n :{}",headers.get(HttpHeaderName.COOKIE.getKey()));
+        return headers.get(HttpHeaderName.COOKIE.getKey());
     }
 
     public String toString() {

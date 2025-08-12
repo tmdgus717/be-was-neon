@@ -1,5 +1,6 @@
 package model;
 
+import db.Database;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import org.slf4j.Logger;
@@ -13,6 +14,7 @@ public class User {
     private String name;
     private String email;
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
+
     public User(String userId, String password, String name, String email)
         throws UnsupportedEncodingException {
 
@@ -42,5 +44,17 @@ public class User {
     public String toString() {
         return "User [userId=" + userId + ", password=" + password + ", name=" + name + ", email="
             + email + "]";
+    }
+
+    public static boolean login(String id, String password) {
+        User user = Database.findUserById(id);
+        if (user == null) return false;
+
+        if (user.getPassword().equals(password)) {
+            logger.info("login success");
+            return true;
+        }
+
+        return false;
     }
 }

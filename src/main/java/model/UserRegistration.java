@@ -18,23 +18,20 @@ public class UserRegistration {
 
     public static boolean register(Map<String, String> requestInfo)
         throws UnsupportedEncodingException {
-        logger.debug("register userId is : "+requestInfo.get(USER_ID)); // ?
         String userId = requestInfo.get(USER_ID);
         String name = requestInfo.get(NICKNAME);
         String password = requestInfo.get(PASSWORD);
         String email = requestInfo.get(EMAIL);
+        logger.debug("register userId is : {}", userId);
+        logger.debug("register name is : {}", name);
+        logger.debug("register password is : {} ", password);
+        logger.debug("register email is : {}", email);
 
         //유저 객체 생성
         User user = new User(userId, password, name, email);
 
         //데이터 베이스에 저장
         Database.addUser(user);
-        return true;
-    }
-    public static boolean login(String id, String password) {
-        User user = Database.findUserById(id);
-        logger.debug("login userId is : "+id);
-        if(user == null || !user.getUserId().equals(id) || !user.getPassword().equals(password)) return false;
         return true;
     }
 }

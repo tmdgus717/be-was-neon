@@ -34,7 +34,7 @@ public class SessionManager {
         }
     }
 
-    public String createSession() {
+    public static String createSession() {
         String sessionId;
         do {
             sessionId = UUID.randomUUID().toString();
@@ -42,7 +42,7 @@ public class SessionManager {
         return sessionId;
     }
 
-    public void addSessionStore(String sessionId, String userId) {
+    public static void addSessionStore(String sessionId, String userId) {
         // 세션 스토어에 sessionId, userId 저장
         SessionStore.addSession(sessionId, userId);
     }
