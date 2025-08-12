@@ -10,7 +10,7 @@ public class HttpRequest {
         this.httpBody = httpBody;
     }
 
-    public HttpRequestLine getHttpStartLine() {
+    public HttpRequestLine getHttpRequestLine() {
         return httpRequestLine;
     }
     public HttpHeader getHttpHeader() {
@@ -19,5 +19,4 @@ public class HttpRequest {
     public HttpBody getHttpBody() {
         return httpBody;
     }
-
 }

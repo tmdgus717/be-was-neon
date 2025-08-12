@@ -18,17 +18,19 @@ import org.slf4j.LoggerFactory;
 
 public class ResponseHandler {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
-
    private Service service;
 
-    public HttpResponse handle(HttpRequest httpRequest)
-        throws IOException {
-        HttpRequestLine httpRequestLine = httpRequest.getHttpStartLine();
+
+    public HttpResponse handle(HttpRequest httpRequest) throws IOException {
+
+        HttpRequestLine httpRequestLine = httpRequest.getHttpRequestLine();
         String requestPath = httpRequestLine.getPath();
         HttpHeader httpHeader = httpRequest.getHttpHeader();
-        String sessionId = SessionManager.isLoggedIn(httpHeader);
 
+        String sessionId = SessionManager.isLoggedIn(httpHeader);
         HttpResponseBuilder httpResponseBuilder = new HttpResponseBuilder(sessionId);
+
+        logger.info("requestPath is {}", requestPath);
         if (requestPath.equals("/")) {
             service = new IndexService();
         }

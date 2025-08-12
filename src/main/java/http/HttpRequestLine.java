@@ -9,9 +9,9 @@ public class HttpRequestLine {
     private HttpMethod httpMethod;
     private HttpRequestUrl httpRequestUrl;
     private String httpVersion;
-    public HttpRequestLine(String httpMethod, String HttpRequestUrl, String httpVersion) {
-        this.httpMethod = HttpMethod.from(httpMethod);
-        this.httpRequestUrl = new HttpRequestUrl(HttpRequestUrl);
+    public HttpRequestLine(String method, String url, String httpVersion) {
+        this.httpMethod = HttpMethod.from(method);
+        this.httpRequestUrl = new HttpRequestUrl(url);
         this.httpVersion = httpVersion;
     }
     public HttpMethod getHttpMethod() {

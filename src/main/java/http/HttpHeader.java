@@ -25,7 +25,8 @@ public class HttpHeader {
 
     public Integer getContentLength() {
         String value = headers.get(HttpHeaderName.CONTENT_LENGTH.getKey());
-        return Integer.parseInt(value);
+        logger.info("HttpHeader.getContent() is {}", value);
+        return value != null ? Integer.parseInt(value.trim()) : null;
     }
 
     public String getCookie() {

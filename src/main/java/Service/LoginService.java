@@ -17,7 +17,7 @@ public class LoginService implements Service {
     public HttpResponse doGet(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder,
         String sessionId)
         throws IOException {
-        HttpRequestLine httpRequestLine = httpRequest.getHttpStartLine();
+        HttpRequestLine httpRequestLine = httpRequest.getHttpRequestLine();
         String requestPath = httpRequestLine.getPath();
 
         HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(

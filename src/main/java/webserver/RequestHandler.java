@@ -31,7 +31,7 @@ public class RequestHandler implements Runnable {
             var httpRequest = HttpRequestFactory.create(requestStream);
 
             //HTTP Response 정보 설정
-            ResponseHandler responseHandler = new ResponseHandler();
+            var responseHandler = new ResponseHandler();
             //requestUri 를 통해서 해당하는 동작 실행 + HttpMethod 를 통해 실행할 동작을 찾는다.
             HttpResponse httpResponse = responseHandler.handle(httpRequest);
 //            에러 발생 가능

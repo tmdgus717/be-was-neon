@@ -7,14 +7,13 @@ import http.HttpResponseBuilder;
 import http.HttpRequestLine;
 import http.util.HttpMethod;
 import java.io.IOException;
-import utils.RequestConstants;
 import webserver.SessionManager;
 
 public interface Service {
 
     default HttpResponse service(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder)
         throws IOException {
-        HttpRequestLine httpRequestLine = httpRequest.getHttpStartLine();
+        HttpRequestLine httpRequestLine = httpRequest.getHttpRequestLine();
         HttpHeader httpHeader = httpRequest.getHttpHeader();
         String sessionId = SessionManager.isLoggedIn(httpHeader);
 

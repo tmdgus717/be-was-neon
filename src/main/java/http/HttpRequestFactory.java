@@ -23,11 +23,12 @@ public class HttpRequestFactory {
 
     public static HttpRequest create(BufferedInputStream requestStream) throws IOException {
         var httpRequestLine = parseRequestLine(requestStream);
-        var httpHeader = parseHeaders(requestStream);
-        var httpBody = parseBody(requestStream, httpHeader.getContentLength());
-
         logger.info("httpRequestLine : {}", httpRequestLine);
+
+        var httpHeader = parseHeaders(requestStream);
         logger.info("httpHeader : {}", httpHeader);
+
+        var httpBody = parseBody(requestStream, httpHeader.getContentLength());
         logger.info("httpBody : {}", httpBody);
 
         return new HttpRequest(httpRequestLine, httpHeader, httpBody);
