@@ -14,6 +14,7 @@ import org.slf4j.LoggerFactory;
 public class ResponseSender {
     private static final Logger logger = LoggerFactory.getLogger(ResponseSender.class);
     private static final String SPACE = " ";
+    private static final String COLON = ":";
     private static final String CRLF = "\r\n";
 
     private ResponseSender() {
@@ -47,7 +48,7 @@ public class ResponseSender {
     //header 생성
     private static void responseHeader(DataOutputStream dos, HttpHeader httpHeader) throws IOException {
         for (Map.Entry<String, String> head : httpHeader.getHeaders().entrySet()) {
-            dos.writeBytes(head.getKey()+SPACE+head.getValue()+CRLF);
+            dos.writeBytes(head.getKey() + COLON + SPACE + head.getValue() + CRLF);
         }
         dos.writeBytes(CRLF);
     }

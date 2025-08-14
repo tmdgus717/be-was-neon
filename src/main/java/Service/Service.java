@@ -9,20 +9,21 @@ import webserver.SessionManager;
 
 public interface Service {
 
-    default HttpResponse process(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder)
+    default HttpResponse process(HttpRequest httpRequest)
         throws IOException {
         var httpRequestLine = httpRequest.getHttpRequestLine();
         var httpHeader = httpRequest.getHttpHeader();
         var sessionId = SessionManager.isLoggedIn(httpHeader);
 
         if (httpRequestLine.getHttpMethod() == HttpMethod.GET) {
-            return doGet(httpRequest, httpResponseBuilder, sessionId);
+            return doGet(httpRequest, sessionId);
         }
         if (httpRequestLine.getHttpMethod() == HttpMethod.POST) {
-            return doPost(httpRequest, httpResponseBuilder, sessionId);
+            return doPost(httpRequest, sessionId);
         }
         return null;
     }
+
     default HttpResponse doGet(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder, String sessionId)
         throws IOException{
         return null;

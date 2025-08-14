@@ -17,13 +17,10 @@ public class ResponseHandler {
     public static HttpResponse handle(HttpRequest httpRequest) throws IOException {
 
         var httpRequestLine = httpRequest.getHttpRequestLine();
-        logger.info("Processing request: {}", httpRequestLine.getPath());
+//        logger.info("Processing request: {}", httpRequestLine.getPath());
+        logger.info("tmdgus {}",httpRequest.getHttpHeader().getCookie());
+//        logger.info("SessionId is : {}",sessionId);
 
-        var sessionId = SessionManager.isLoggedIn(httpRequest.getHttpHeader());
-        logger.info("SessionId is : {}",sessionId);
-
-        HttpResponseBuilder httpResponseBuilder = new HttpResponseBuilder(sessionId);
-
-        return Router.match(httpRequest, httpResponseBuilder);
+        return Router.match(httpRequest);
     }
 }

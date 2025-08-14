@@ -30,7 +30,6 @@ public class HttpHeader {
     }
 
     public String getCookie() {
-        logger.debug("\n{} \n :{}",headers.get(HttpHeaderName.COOKIE.getKey()));
         return headers.get(HttpHeaderName.COOKIE.getKey());
     }
 

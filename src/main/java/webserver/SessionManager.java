@@ -35,11 +35,7 @@ public class SessionManager {
     }
 
     public static String createSession() {
-        String sessionId;
-        do {
-            sessionId = UUID.randomUUID().toString();
-        } while (SessionStore.checkSession(sessionId));
-        return sessionId;
+        return UUID.randomUUID().toString();
     }
 
     public static void addSessionStore(String sessionId, String userId) {

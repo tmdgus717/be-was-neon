@@ -1,4 +1,4 @@
-package utils;
+package http.util;
 
 public enum ContentType {
     HTML("text/html;charset=utf-8", ".html"),

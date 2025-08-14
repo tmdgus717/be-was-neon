@@ -16,7 +16,7 @@ public class UserRegistrationService implements Service{
         String requestPath = httpRequestLine.getPath();
 
         HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
-            RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML);
+            RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML, sessionId);
         return httpResponse;
 
     }

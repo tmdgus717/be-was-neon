@@ -15,7 +15,7 @@ public class DefaultService implements Service{
         HttpRequestLine httpRequestLine = httpRequest.getHttpRequestLine();
         String requestPath = httpRequestLine.getPath();
         HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
-            RequestConstants.DEFAULT_PATH + requestPath);
+            RequestConstants.DEFAULT_PATH + requestPath, sessionId);
         return httpResponse;
     }
 }

@@ -11,7 +11,7 @@ public class IndexService implements Service {
     public HttpResponse doGet(HttpRequest httpRequest,HttpResponseBuilder httpResponseBuilder, String sessionId)
         throws IOException {
         HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
-            RequestConstants.DEFAULT_PATH + RequestConstants.INDEX_HTML);
+            RequestConstants.DEFAULT_PATH + RequestConstants.INDEX_HTML, sessionId);
 
         return httpResponse;
     }

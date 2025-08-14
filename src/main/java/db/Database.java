@@ -1,5 +1,6 @@
 package db;
 
+import java.io.UnsupportedEncodingException;
 import model.User;
 
 import java.util.Collection;

@@ -1,11 +1,10 @@
 package Service;
 
+import http.HttpHeader;
 import http.HttpRequest;
-import http.HttpRequestLine;
 import http.HttpResponse;
 import http.HttpResponseBuilder;
 import http.util.HttpHeaderName;
-import http.util.HttpMethod;
 import java.io.IOException;
 import java.util.Map;
 import model.User;
@@ -25,7 +24,7 @@ public class LoginService implements Service {
         var requestPath = httpRequestLine.getPath();
 
         HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
-            RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML);
+            RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML , sessionId);
 
         return httpResponse;
     }
@@ -43,33 +42,35 @@ public class LoginService implements Service {
 
         //contentLength만큼 httpBody를 가져온다
         if (User.login(userId, password)) {
-            return loginSuccess(httpResponseBuilder, userId);
+            return loginSuccess(httpResponseBuilder, userId, sessionId);
         }
 
-        return loginFail(httpResponseBuilder);
+        return loginFail(httpResponseBuilder, sessionId);
     }
 
-    private static HttpResponse loginSuccess(HttpResponseBuilder httpResponseBuilder, String userId)
+    private static HttpResponse loginSuccess(HttpResponseBuilder httpResponseBuilder, String userId, String sessionId)
         throws IOException {
-        // todo : session id를 생성하는 로직 구현
         HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
-            RequestConstants.REDIRECT + RequestConstants.INDEX_HTML);
+            RequestConstants.REDIRECT + RequestConstants.INDEX_HTML, sessionId);
 
         // todo : session id를 생성하는 로직 구현
         var sid = SessionManager.createSession();
         SessionManager.addSessionStore(SessionManager.createSession(), userId);
+        logger.info(sid);
 
-        // todo : session값을 response에 넣어서 세팅하는 코드
-        httpResponse.getHttpHeader()
-            .addHeader(HttpHeaderName.SET_COOKIE.getKey(), "sid=" + sid);
+        var cookieValue = String.format("sid=%s; Path=/;", sid);
+        var httpHeader = httpResponse.getHttpHeader();
+        httpHeader.addHeader(HttpHeaderName.SET_COOKIE.getKey(), cookieValue);
+        logger.info(HttpHeaderName.SET_COOKIE.getKey());
+        logger.info(httpHeader.toString());
 
         logger.debug(HttpHeaderName.SET_COOKIE.getKey());
         return httpResponse;
     }
 
-    private static HttpResponse loginFail(HttpResponseBuilder httpResponseBuilder) throws IOException {
+    private static HttpResponse loginFail(HttpResponseBuilder httpResponseBuilder, String sessionId) throws IOException {
         return httpResponseBuilder.getHttpResponse(
-            RequestConstants.REDIRECT + RequestConstants.LOGIN_FAILED);
+            RequestConstants.REDIRECT + RequestConstants.LOGIN_FAILED, sessionId);
     }
 
 }

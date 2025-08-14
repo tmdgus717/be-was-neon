@@ -16,7 +16,7 @@ public class CreateService implements Service{
         HttpBody httpBody = httpRequest.getHttpBody();
         UserRegistration.register(httpBody.getHttpBody());
         HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
-            RequestConstants.REDIRECT + RequestConstants.INDEX_HTML);
+            RequestConstants.REDIRECT + RequestConstants.INDEX_HTML, sessionId);
 
         return httpResponse;
     }

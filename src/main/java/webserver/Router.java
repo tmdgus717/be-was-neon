@@ -26,9 +26,9 @@ public class Router {
         routeMap.put("/logout", new LogoutService());
     }
 
-    public static HttpResponse match(HttpRequest httpRequest, HttpResponseBuilder builder) throws IOException {
+    public static HttpResponse match(HttpRequest httpRequest) throws IOException {
         var path = httpRequest.getHttpRequestLine().getPath();
         var service = routeMap.getOrDefault(path, defaultService);
-        return service.process(httpRequest, builder);
+        return service.process(httpRequest);
     }
 }

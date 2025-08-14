@@ -8,22 +8,18 @@ import java.util.HashMap;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import utils.ContentType;
+import http.util.ContentType;
 import utils.DynamicHtmlCreator;
 import webserver.RequestHandler;
+import webserver.SessionManager;
 
 // HTTP RESPONSE 를 생성해 주는 역할을 한다.
 public class HttpResponseBuilder {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
 
     private static final String REDIRECT_PATH = "redirect:";
-    private final String sessionId;
 
-    public HttpResponseBuilder(String sessionId) {
-        this.sessionId = sessionId;
-    }
-
-    public HttpResponse getHttpResponse(String filePath) throws IOException {
+    public static HttpResponse getHttpResponse(String filePath, String sessionId) throws IOException {
 //        if(!hasFile(filePath)) : 404 에러 response
         //todo list
         // 1. httpStatusline 생성
@@ -44,7 +40,8 @@ public class HttpResponseBuilder {
 
         String contentType = ContentType.getContentType(filePath);
         byte[] body = readFile(filePath);
-        body = DynamicHtmlCreator.createDynamicHtml(body,sessionId);
+
+        body = DynamicHtmlCreator.createDynamicHtml(body, sessionId);
 
         //HttpResponse 메시지 구조
         var httpStatusLine = getHttpStatusLine(HttpStatusCode.OK);
@@ -65,34 +62,34 @@ public class HttpResponseBuilder {
         }
     }
 
-    private boolean hasRedirect(String filePath) {
+    private static boolean hasRedirect(String filePath) {
         return filePath.startsWith(REDIRECT_PATH);
     }
 
-    private HttpStatusLine getHttpStatusLine(HttpStatusCode httpStatusCode) {
+    private static HttpStatusLine getHttpStatusLine(HttpStatusCode httpStatusCode) {
         String HTTP_VERSION = "HTTP/1.1";
         return new HttpStatusLine(HTTP_VERSION, httpStatusCode.getStatusCode(), httpStatusCode.getReasonPhrase());
     }
 
-    private HttpHeader getHttpHeader(String contentType, int lengthOfBodyContent) {
+    private static HttpHeader getHttpHeader(String contentType, int lengthOfBodyContent) {
         Map<String, String> headers = new HashMap<>();
-        headers.put("Content-Type:", contentType);
-        headers.put("Content-Length:", String.valueOf(lengthOfBodyContent));
+        headers.put("Content-Type", contentType);
+        headers.put("Content-Length", String.valueOf(lengthOfBodyContent));
         return new HttpHeader(headers);
     }
 
-    private HttpHeader redirectHeader(String filePath) {
+    private static HttpHeader redirectHeader(String filePath) {
         Map<String, String> headers = new HashMap<>();
-        headers.put("Location:", filePath.substring(filePath.indexOf(":")+1));
+        headers.put("Location", filePath.substring(filePath.indexOf(":")+1));
         logger.debug(filePath.substring(filePath.indexOf(":")+1));
         return new HttpHeader(headers);
     }
 
-    private HttpBody getHttpBody(byte[] body) {
+    private static HttpBody getHttpBody(byte[] body) {
         return new HttpBody(body);
     }
 
-    private byte[] readFile(String path) {
+    private static byte[] readFile(String path) {
 
         File file = new File(path);
         byte[] byteArray = new byte[(int) file.length()];
