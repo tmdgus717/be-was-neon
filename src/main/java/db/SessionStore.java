@@ -1,29 +1,37 @@
 package db;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class SessionStore {
     private static final Logger logger = LoggerFactory.getLogger(SessionStore.class);
 
-    private static Map<String, String> sessions = new HashMap<>();
+    private static final Map<String, String> sessions = new ConcurrentHashMap<>();
 
-    public static void addSession(String sessionId, String userId) {
-        logger.debug(sessionId);
-        logger.debug(userId);
+    //select,insert,delete
+    public static Optional<String> get(String key) {
+        // key가 null이면 바로 empty
+        if (key == null) return Optional.empty();
+        return Optional.ofNullable(sessions.get(key));
+    }
+
+    public static void add(String sessionId, String userId) {
         sessions.put(sessionId, userId);
     }
 
-    public static String getSession(String sessionId){
-        if (checkSession(sessionId)) {
-            return sessions.get(sessionId);
-        }
-        return null;
+    public static boolean contains(String key) {
+        if (key == null) return false;
+        return sessions.containsKey(key);
     }
 
-    public static boolean checkSession(String sessionId) {
-        return sessions.containsKey(sessionId);
+    public static void delete(String sessionId) {
+        sessions.remove(sessionId);
+    }
+
+    public static int size() {
+        return sessions.size();
     }
 }

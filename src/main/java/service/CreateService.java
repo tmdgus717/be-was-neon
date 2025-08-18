@@ -1,4 +1,4 @@
-package Service;
+package service;
 
 import http.HttpBody;
 import http.HttpRequest;
@@ -10,12 +10,11 @@ import utils.RequestConstants;
 
 public class CreateService implements Service{
     @Override
-    public HttpResponse doPost(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder,
-        String sessionId)
+    public HttpResponse doPost(HttpRequest httpRequest, String sessionId)
         throws IOException {
         HttpBody httpBody = httpRequest.getHttpBody();
         UserRegistration.register(httpBody.getHttpBody());
-        HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
+        HttpResponse httpResponse = HttpResponseBuilder.getHttpResponse(
             RequestConstants.REDIRECT + RequestConstants.INDEX_HTML, sessionId);
 
         return httpResponse;

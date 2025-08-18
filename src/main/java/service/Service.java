@@ -1,19 +1,16 @@
-package Service;
+package service;
 
 import http.HttpRequest;
 import http.HttpResponse;
-import http.HttpResponseBuilder;
 import http.util.HttpMethod;
 import java.io.IOException;
-import webserver.SessionManager;
+import utils.SessionUtils;
 
 public interface Service {
 
-    default HttpResponse process(HttpRequest httpRequest)
+    default HttpResponse process(HttpRequest httpRequest, String sessionId)
         throws IOException {
         var httpRequestLine = httpRequest.getHttpRequestLine();
-        var httpHeader = httpRequest.getHttpHeader();
-        var sessionId = SessionManager.isLoggedIn(httpHeader);
 
         if (httpRequestLine.getHttpMethod() == HttpMethod.GET) {
             return doGet(httpRequest, sessionId);
@@ -24,11 +21,11 @@ public interface Service {
         return null;
     }
 
-    default HttpResponse doGet(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder, String sessionId)
+    default HttpResponse doGet(HttpRequest httpRequest, String sessionId)
         throws IOException{
         return null;
     }
-    default HttpResponse doPost(HttpRequest httpRequest,HttpResponseBuilder httpResponseBuilder, String sessionId)
+    default HttpResponse doPost(HttpRequest httpRequest, String sessionId)
         throws IOException{
         return null;
     }

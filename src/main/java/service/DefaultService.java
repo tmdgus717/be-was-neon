@@ -1,4 +1,4 @@
-package Service;
+package service;
 
 import http.HttpRequest;
 import http.HttpResponse;
@@ -10,11 +10,10 @@ import utils.RequestConstants;
 public class DefaultService implements Service{
 
     @Override
-    public HttpResponse doGet(HttpRequest httpRequest, HttpResponseBuilder httpResponseBuilder,
-        String sessionId) throws IOException {
+    public HttpResponse doGet(HttpRequest httpRequest, String sessionId) throws IOException {
         HttpRequestLine httpRequestLine = httpRequest.getHttpRequestLine();
         String requestPath = httpRequestLine.getPath();
-        HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
+        HttpResponse httpResponse = HttpResponseBuilder.getHttpResponse(
             RequestConstants.DEFAULT_PATH + requestPath, sessionId);
         return httpResponse;
     }

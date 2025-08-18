@@ -16,8 +16,7 @@ public class UserRegistration {
     private static final String EMAIL = "email";
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
 
-    public static boolean register(Map<String, String> requestInfo)
-        throws UnsupportedEncodingException {
+    public static boolean register(Map<String, String> requestInfo) throws UnsupportedEncodingException {
         String userId = requestInfo.get(USER_ID);
         String name = requestInfo.get(NICKNAME);
         String password = requestInfo.get(PASSWORD);

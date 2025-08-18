@@ -1,4 +1,4 @@
-package Service;
+package service;
 
 import http.HttpRequest;
 import http.HttpResponse;
@@ -8,9 +8,9 @@ import utils.RequestConstants;
 
 public class IndexService implements Service {
     @Override
-    public HttpResponse doGet(HttpRequest httpRequest,HttpResponseBuilder httpResponseBuilder, String sessionId)
+    public HttpResponse doGet(HttpRequest httpRequest, String sessionId)
         throws IOException {
-        HttpResponse httpResponse = httpResponseBuilder.getHttpResponse(
+        HttpResponse httpResponse = HttpResponseBuilder.getHttpResponse(
             RequestConstants.DEFAULT_PATH + RequestConstants.INDEX_HTML, sessionId);
 
         return httpResponse;

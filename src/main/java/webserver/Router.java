@@ -1,14 +1,13 @@
 package webserver;
 
-import Service.Service;
+import service.Service;
 import http.HttpRequest;
 import http.HttpResponse;
-import http.HttpResponseBuilder;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import Service.*;
+import service.*;
 
 public class Router {
     private static final Map<String, Service> routeMap = new HashMap<>();
@@ -26,9 +25,9 @@ public class Router {
         routeMap.put("/logout", new LogoutService());
     }
 
-    public static HttpResponse match(HttpRequest httpRequest) throws IOException {
+    public static HttpResponse match(HttpRequest httpRequest, String sid) throws IOException {
         var path = httpRequest.getHttpRequestLine().getPath();
         var service = routeMap.getOrDefault(path, defaultService);
-        return service.process(httpRequest);
+        return service.process(httpRequest, sid);
     }
 }

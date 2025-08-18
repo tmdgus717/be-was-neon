@@ -1,7 +1,8 @@
-package utils;
+package html;
 
 import db.SessionStore;
 import java.nio.charset.StandardCharsets;
+import utils.SessionUtils;
 
 public class DynamicHtmlCreator {
 
@@ -17,8 +18,8 @@ public class DynamicHtmlCreator {
             return body;
         }
 
-        String userId = SessionStore.getSession(sessionId);
-        // 바이트 배열을 문자열로 변환
+        String userId = SessionUtils.getSessionUser(sessionId).getUserId();
+
         String htmlString = new String(body, StandardCharsets.UTF_8);
 
         //변경
