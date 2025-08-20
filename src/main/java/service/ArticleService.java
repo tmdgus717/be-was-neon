@@ -33,6 +33,7 @@ public class ArticleService implements Service{
         var user = Database.findUserById(userId);
         var initArticle = new Article(user.getUserId(), user.getName(), content);
 
+        logger.debug(initArticle.toString());
         Database.addArticle(initArticle);
 
         return HttpResponseFactory.create(
