@@ -9,16 +9,15 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import http.util.ContentType;
-import html.DynamicHtmlCreator;
+import html.DynamicHeader;
 import webserver.RequestHandler;
 
-// HTTP RESPONSE 를 생성해 주는 역할을 한다.
-public class HttpResponseBuilder {
+public class HttpResponseFactory {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
 
     private static final String REDIRECT_PATH = "redirect:";
 
-    public static HttpResponse getHttpResponse(String filePath, String sessionId) throws IOException {
+    public static HttpResponse create(String filePath, String sessionId) throws IOException {
 //        if(!hasFile(filePath)) : 404 에러 response
         //todo list
         // 1. httpStatusline 생성
@@ -31,24 +30,15 @@ public class HttpResponseBuilder {
         //  - 파일을 읽어서 byte 코드로 변환 필요
         // 4. 생성 위치? : ResponseHandler 다음 경로를 통해 해당 경로에 파일이 있는지 확인 후
         if (hasRedirect(filePath)) { //리다이렉트 처리
-            var httpStatusLine = getHttpStatusLine(HttpStatusCode.FOUND);
-            var httpHeader = redirectHeader(filePath);
-            var httpBody = new HttpBody(new byte[0]);
-            return new HttpResponse(httpStatusLine, httpHeader, httpBody);
+            return getHttpResponse(HttpStatusCode.FOUND, redirectHeader(filePath), new HttpBody(new byte[0]));
         }
 
         String contentType = ContentType.getContentType(filePath);
         byte[] body = readFile(filePath);
+        //동적 html 을 생성하는 코드인데 흠.. 이게 어떻게 들어가야 할까 ??
+        body = DynamicHeader.create(body, sessionId);
 
-        body = DynamicHtmlCreator.createDynamicHtml(body, sessionId);
-
-        //HttpResponse 메시지 구조
-        var httpStatusLine = getHttpStatusLine(HttpStatusCode.OK);
-        var httpHeader = getHttpHeader(contentType,body.length);
-        var httpBody = getHttpBody(body);
-
-        // null을 넣는게 불편한데 어떻게 할 방법이 있을까?
-        return new HttpResponse(httpStatusLine, httpHeader, httpBody);
+        return getHttpResponse(HttpStatusCode.OK, getHttpHeader(contentType, body.length), getHttpBody(body));
     }
 
     private boolean hasFile(String filePath) {
@@ -63,6 +53,12 @@ public class HttpResponseBuilder {
 
     private static boolean hasRedirect(String filePath) {
         return filePath.startsWith(REDIRECT_PATH);
+    }
+
+    private static HttpResponse getHttpResponse(HttpStatusCode found, HttpHeader filePath, HttpBody httpBody) {
+        var httpStatusLine = getHttpStatusLine(found);
+        var httpHeader = filePath;
+        return new HttpResponse(httpStatusLine, httpHeader, httpBody);
     }
 
     private static HttpStatusLine getHttpStatusLine(HttpStatusCode httpStatusCode) {

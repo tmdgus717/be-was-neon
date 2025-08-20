@@ -3,7 +3,7 @@ package service;
 import http.HttpBody;
 import http.HttpRequest;
 import http.HttpResponse;
-import http.HttpResponseBuilder;
+import http.HttpResponseFactory;
 import java.io.IOException;
 import model.UserRegistration;
 import utils.RequestConstants;
@@ -14,7 +14,7 @@ public class CreateService implements Service{
         throws IOException {
         HttpBody httpBody = httpRequest.getHttpBody();
         UserRegistration.register(httpBody.getHttpBody());
-        HttpResponse httpResponse = HttpResponseBuilder.getHttpResponse(
+        HttpResponse httpResponse = HttpResponseFactory.create(
             RequestConstants.REDIRECT + RequestConstants.INDEX_HTML, sessionId);
 
         return httpResponse;

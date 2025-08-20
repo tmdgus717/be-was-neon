@@ -3,7 +3,7 @@ package service;
 import http.HttpRequest;
 import http.HttpRequestLine;
 import http.HttpResponse;
-import http.HttpResponseBuilder;
+import http.HttpResponseFactory;
 import java.io.IOException;
 import utils.RequestConstants;
 
@@ -14,7 +14,7 @@ public class UserRegistrationService implements Service{
         HttpRequestLine httpRequestLine = httpRequest.getHttpRequestLine();
         String requestPath = httpRequestLine.getPath();
 
-        HttpResponse httpResponse = HttpResponseBuilder.getHttpResponse(
+        HttpResponse httpResponse = HttpResponseFactory.create(
             RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML, sessionId);
         return httpResponse;
 

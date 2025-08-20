@@ -2,7 +2,7 @@ package service;
 
 import http.HttpRequest;
 import http.HttpResponse;
-import http.HttpResponseBuilder;
+import http.HttpResponseFactory;
 import http.HttpRequestLine;
 import java.io.IOException;
 import utils.RequestConstants;
@@ -13,7 +13,7 @@ public class DefaultService implements Service{
     public HttpResponse doGet(HttpRequest httpRequest, String sessionId) throws IOException {
         HttpRequestLine httpRequestLine = httpRequest.getHttpRequestLine();
         String requestPath = httpRequestLine.getPath();
-        HttpResponse httpResponse = HttpResponseBuilder.getHttpResponse(
+        HttpResponse httpResponse = HttpResponseFactory.create(
             RequestConstants.DEFAULT_PATH + requestPath, sessionId);
         return httpResponse;
     }

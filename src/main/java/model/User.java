@@ -13,7 +13,7 @@ public class User {
     private String password;
     private String name;
     private String email;
-    private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
+    private static final Logger logger = LoggerFactory.getLogger(User.class);
 
     public User(String userId, String password, String name, String email)
         throws UnsupportedEncodingException {

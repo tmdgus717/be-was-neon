@@ -3,7 +3,7 @@ package service;
 import db.SessionStore;
 import http.HttpRequest;
 import http.HttpResponse;
-import http.HttpResponseBuilder;
+import http.HttpResponseFactory;
 import http.util.HttpHeaderName;
 import java.io.IOException;
 import java.util.Map;
@@ -22,7 +22,7 @@ public class LoginService implements Service {
         var httpRequestLine = httpRequest.getHttpRequestLine();
         var requestPath = httpRequestLine.getPath();
 
-        HttpResponse httpResponse = HttpResponseBuilder.getHttpResponse(
+        HttpResponse httpResponse = HttpResponseFactory.create(
             RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML , sessionId);
 
         return httpResponse;
@@ -48,26 +48,27 @@ public class LoginService implements Service {
 
     private static HttpResponse loginSuccess(String userId, String sessionId)
         throws IOException {
-        HttpResponse httpResponse = HttpResponseBuilder.getHttpResponse(
+        HttpResponse httpResponse = HttpResponseFactory.create(
             RequestConstants.REDIRECT + RequestConstants.INDEX_HTML, sessionId);
 
         // todo : session id를 생성하는 로직 구현
         var sid = SessionUtils.createSessionId();
-        SessionStore.add(SessionUtils.createSessionId(), userId);
+        SessionStore.add(sid, userId);
         logger.info(sid);
 
         var cookieValue = String.format("sid=%s; Path=/;", sid);
         var httpHeader = httpResponse.getHttpHeader();
         httpHeader.addHeader(HttpHeaderName.SET_COOKIE.getKey(), cookieValue);
+
         logger.info(HttpHeaderName.SET_COOKIE.getKey());
         logger.info(httpHeader.toString());
-
         logger.debug(HttpHeaderName.SET_COOKIE.getKey());
+
         return httpResponse;
     }
 
     private static HttpResponse loginFail(String sessionId) throws IOException {
-        return HttpResponseBuilder.getHttpResponse(
+        return HttpResponseFactory.create(
             RequestConstants.REDIRECT + RequestConstants.LOGIN_FAILED, sessionId);
     }
 

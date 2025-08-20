@@ -13,6 +13,7 @@ public class SessionStore {
 
     //select,insert,delete
     public static Optional<String> get(String key) {
+        logger.info(sessions.get(key));
         // key가 null이면 바로 empty
         if (key == null) return Optional.empty();
         return Optional.ofNullable(sessions.get(key));
