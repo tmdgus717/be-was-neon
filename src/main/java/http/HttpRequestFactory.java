@@ -81,7 +81,7 @@ public class HttpRequestFactory {
         logger.info("parseBody Start - contentLength is {}", contentLength);
 
         if (contentLength == null || contentLength == 0) {
-            return new HttpBody(new byte[0]);
+            return new HttpBody(new byte[0], 0);
         }
         byte[] bytes = new byte[contentLength];
 
@@ -90,7 +90,7 @@ public class HttpRequestFactory {
         }
 
         logger.info("parseBody End");
-        return new HttpBody(bytes);
+        return new HttpBody(bytes, contentLength);
     }
 
     static String readLine(BufferedInputStream requestStream) throws IOException {

@@ -13,7 +13,8 @@ public class CreateService implements Service{
     public HttpResponse doPost(HttpRequest httpRequest, String sessionId)
         throws IOException {
         HttpBody httpBody = httpRequest.getHttpBody();
-        UserRegistration.register(httpBody.getHttpBody());
+        UserRegistration.register(httpBody.parseFormUrlEncoded());
+
         HttpResponse httpResponse = HttpResponseFactory.create(
             RequestConstants.REDIRECT + RequestConstants.INDEX_HTML, sessionId);
 

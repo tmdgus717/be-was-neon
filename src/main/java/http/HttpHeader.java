@@ -33,6 +33,10 @@ public class HttpHeader {
         return headers.get(HttpHeaderName.COOKIE.getKey());
     }
 
+    public String getContentType() {
+        return headers.get(HttpHeaderName.CONTENT_TYPE.getKey());
+    }
+
     public String toString() {
         return "HttpHeader{" +
             "headers=" + headers +

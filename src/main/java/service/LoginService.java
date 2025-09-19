@@ -33,7 +33,7 @@ public class LoginService implements Service {
         throws IOException {
 
         var httpBody = httpRequest.getHttpBody();
-        Map<String, String> userInfo = httpBody.getHttpBody();
+        Map<String, String> userInfo = httpBody.parseFormUrlEncoded();
 
         String userId = userInfo.get("id");
         String password = userInfo.get("password");

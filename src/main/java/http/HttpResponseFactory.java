@@ -30,7 +30,7 @@ public class HttpResponseFactory {
         //  - 파일을 읽어서 byte 코드로 변환 필요
         // 4. 생성 위치? : ResponseHandler 다음 경로를 통해 해당 경로에 파일이 있는지 확인 후
         if (hasRedirect(filePath)) { //리다이렉트 처리
-            return getHttpResponse(HttpStatusCode.FOUND, redirectHeader(filePath), new HttpBody(new byte[0]));
+            return getHttpResponse(HttpStatusCode.FOUND, redirectHeader(filePath), new HttpBody(new byte[0], 0));
         }
 
         String contentType = ContentType.getContentType(filePath);
@@ -81,7 +81,7 @@ public class HttpResponseFactory {
     }
 
     private static HttpBody getHttpBody(byte[] body) {
-        return new HttpBody(body);
+        return new HttpBody(body, body.length); // 리팩토링 필요
     }
 
     private static byte[] readFile(String path) {
