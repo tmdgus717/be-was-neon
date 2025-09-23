@@ -69,7 +69,7 @@ public class LoginService implements Service {
 
     private static HttpResponse loginFail(String sessionId) throws IOException {
         return HttpResponseFactory.create(
-            RequestConstants.REDIRECT + RequestConstants.LOGIN_FAILED, sessionId);
+            RequestConstants.REDIRECT + RequestConstants.LOGIN_FAILED_HTML, sessionId);
     }
 
 }

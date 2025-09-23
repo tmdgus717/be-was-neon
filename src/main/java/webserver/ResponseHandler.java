@@ -21,5 +21,4 @@ public class ResponseHandler {
 
         return Router.match(httpRequest,sid);
     }
-
 }
