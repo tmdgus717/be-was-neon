@@ -1,5 +1,6 @@
 package service;
 
+import html.TemplateEngine;
 import http.HttpRequest;
 import http.HttpRequestLine;
 import http.HttpResponse;
@@ -14,8 +15,12 @@ public class UserRegistrationService implements Service{
         HttpRequestLine httpRequestLine = httpRequest.getHttpRequestLine();
         String requestPath = httpRequestLine.getPath();
 
-        HttpResponse httpResponse = HttpResponseFactory.create(
-            RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML, sessionId);
+        String templatePath = RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML;
+        //동적 HTML
+        byte[] rendered = TemplateEngine.render(templatePath, sessionId, null);
+
+        HttpResponse httpResponse = HttpResponseFactory.forward(
+            RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML, rendered);
         return httpResponse;
 
     }

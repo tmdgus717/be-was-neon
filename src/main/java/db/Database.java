@@ -6,6 +6,7 @@ import model.User;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public class Database {
 
@@ -29,6 +30,13 @@ public class Database {
         articles.put(articleId++, article);
     }
 
-    public static Article getArticleByID(Long id) {
-        return articles.get(id);}
+    public static Optional<Article> getArticleByID(Long id) {
+        return Optional.ofNullable(articles.get(id));
+    }
+
+    public static Optional<Article> findLatestArticle() {
+        return articles.entrySet().stream()
+            .max(Map.Entry.comparingByKey())
+            .map(Map.Entry::getValue);
+    }
 }

@@ -28,7 +28,7 @@ public class DynamicHeader {
 
         String htmlString = new String(body, StandardCharsets.UTF_8);
 
-        //변경
+        //AI 가 꾸며준 코드
 //        String dynamicUserId = "<p>" + userId + "</p>";
         String dynamicUserId =
             "<span class='user-pill' " +

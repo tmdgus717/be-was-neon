@@ -2,6 +2,7 @@ package service;
 
 import db.Database;
 import db.SessionStore;
+import html.TemplateEngine;
 import http.HttpBody;
 import http.HttpHeader;
 import http.HttpRequest;
@@ -29,8 +30,11 @@ public class ArticleService implements Service{
         var httpRequestLine = httpRequest.getHttpRequestLine();
         var requestPath = httpRequestLine.getPath();
 
-        return HttpResponseFactory.create(
-            RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML , sessionId);
+        String templatePath = RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML;
+        //동적 HTML
+        byte[] rendered = TemplateEngine.render(templatePath, sessionId, null);
+
+        return HttpResponseFactory.forward(templatePath , rendered);
     }
 
     @Override
@@ -61,13 +65,14 @@ public class ArticleService implements Service{
 
         var userId = SessionStore.get(sessionId).orElseThrow();
         var user = Database.findUserById(userId);
-        var initArticle = new Article(user.getUserId(), user.getName(), new String(content.getContent()), images);
+        var initArticle = new Article(user.getUserId(), user.getName(), new String(content.getContent()),
+            images.get(0));
 
         logger.debug(initArticle.toString());
         Database.addArticle(initArticle);
 
-        return HttpResponseFactory.create(
-            RequestConstants.DEFAULT_PATH + "/" + RequestConstants.INDEX_HTML, sessionId);
+        return HttpResponseFactory.redirect(
+            "/index");
     }
 
     private static final Pattern BOUNDARY_REGEX =

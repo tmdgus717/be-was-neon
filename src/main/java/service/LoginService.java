@@ -1,6 +1,7 @@
 package service;
 
 import db.SessionStore;
+import html.TemplateEngine;
 import http.HttpRequest;
 import http.HttpResponse;
 import http.HttpResponseFactory;
@@ -22,8 +23,11 @@ public class LoginService implements Service {
         var httpRequestLine = httpRequest.getHttpRequestLine();
         var requestPath = httpRequestLine.getPath();
 
-        HttpResponse httpResponse = HttpResponseFactory.create(
-            RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML , sessionId);
+        String templatePath = RequestConstants.DEFAULT_PATH + requestPath + RequestConstants.INDEX_HTML;
+        //동적 HTML
+        byte[] rendered = TemplateEngine.render(templatePath, sessionId, null);
+
+        HttpResponse httpResponse = HttpResponseFactory.forward(templatePath, rendered);
 
         return httpResponse;
     }
@@ -40,16 +44,17 @@ public class LoginService implements Service {
 
         //contentLength만큼 httpBody를 가져온다
         if (User.login(userId, password)) {
-            return loginSuccess(userId, sessionId);
+            return loginSuccess(userId);
         }
 
-        return loginFail(sessionId);
+        return loginFail();
     }
 
-    private static HttpResponse loginSuccess(String userId, String sessionId)
+    private static HttpResponse loginSuccess(String userId)
         throws IOException {
-        HttpResponse httpResponse = HttpResponseFactory.create(
-            RequestConstants.REDIRECT + RequestConstants.INDEX_HTML, sessionId);
+
+        HttpResponse httpResponse = HttpResponseFactory.redirect(
+            "/index");
 
         // todo : session id를 생성하는 로직 구현
         var sid = SessionUtils.createSessionId();
@@ -67,9 +72,9 @@ public class LoginService implements Service {
         return httpResponse;
     }
 
-    private static HttpResponse loginFail(String sessionId) throws IOException {
-        return HttpResponseFactory.create(
-            RequestConstants.REDIRECT + RequestConstants.LOGIN_FAILED_HTML, sessionId);
+    private static HttpResponse loginFail() throws IOException {
+        return HttpResponseFactory.redirect(
+            RequestConstants.REDIRECT + RequestConstants.LOGIN_FAILED_HTML);
     }
 
 }

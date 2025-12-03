@@ -32,6 +32,7 @@ public class Router {
 
     static {
         routeMap.put("/", new IndexService());
+        routeMap.put("/index", new IndexService());
         routeMap.put("/registration", new UserRegistrationService());
         routeMap.put("/login", new LoginService());
         routeMap.put("/create", new CreateService());

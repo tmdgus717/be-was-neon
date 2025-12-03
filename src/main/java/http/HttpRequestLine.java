@@ -4,6 +4,7 @@ import http.util.HttpMethod;
 import http.util.HttpRequestUrl;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class HttpRequestLine {
     private HttpMethod httpMethod;
@@ -39,5 +40,15 @@ public class HttpRequestLine {
             ", httpRequestUrl='" + httpRequestUrl + '\'' +
             ", httpVersion='" + httpVersion + '\'' +
             '}';
+    }
+
+    public Optional<String> getQueryParam(String parameter) {
+        var values = getQueryString().get(parameter);
+
+        if (values == null || values.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.ofNullable(values.get(0));
     }
 }

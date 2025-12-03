@@ -8,18 +8,22 @@ import org.slf4j.LoggerFactory;
 public class Article {
     private static final Logger logger = LoggerFactory.getLogger(Article.class);
 
-    private final String userId;
-    private final String userName;
-    private final String content;
-    private final List<byte[]> images = new ArrayList<>();
+    private Long id;
+    private String userId;
+    private String userName;
+    private String content;
+    private byte[] image;
+    private final List<Comment> comments = new ArrayList<>();
 
-    public Article(String userId, String userName, String content, List<byte[]> images) {
+    public Article(String userId, String userName, String content, byte[] image) {
         this.userId = userId;
         this.userName = userName;
         this.content = content;
-        images.stream()
-            .map(bytes -> bytes.clone())
-            .forEach(this.images::add);
+        this.image = image;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getUserId() {
@@ -34,8 +38,12 @@ public class Article {
         return content;
     }
 
-    public List<byte[]> getImages() {
-        return images;
+    public byte[] getImage() {
+        return image;
+    }
+
+    public List<Comment> getComments() {
+        return comments;
     }
 
     @Override
@@ -44,7 +52,7 @@ public class Article {
             "userId='" + userId + '\'' +
             ", userName='" + userName + '\'' +
             ", content='" + content + '\'' +
-            ", images=" + images +
+            ", image=" + image +
             '}';
     }
 }
